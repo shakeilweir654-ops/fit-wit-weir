@@ -1,6 +1,6 @@
 import { CHALLENGE } from "./challenge";
 
-export type PlanId = "program-only" | "lock-in-coaching" | "vip-online-training";
+export type PlanId = "meal-only" | "program-only" | "lock-in-coaching" | "vip-online-training";
 
 export interface Plan {
   id: PlanId;
@@ -26,20 +26,34 @@ export interface Plan {
 
 export const PLANS: Plan[] = [
   {
+    id: "meal-only",
+    formLabel: "Meal Only (US$25 one-time)",
+    name: "Meal Only",
+    blurb: "Just the custom meal plan, built around food you enjoy.",
+    amount: "$25",
+    period: "USD, one-time",
+    items: [
+      "Custom meal plan built around foods you enjoy",
+      "Branded PDF delivered within 48 hours",
+    ],
+    note: "This is a one-time purchase, not a subscription. No training program or check-ins are included — pair it with Program Only if you want both.",
+    cta: "Choose Meal Only",
+    badge: "ONE-TIME PURCHASE",
+  },
+  {
     id: "program-only",
-    formLabel: "Program Only (US$60 one-time)",
+    formLabel: "Program Only (US$35 one-time)",
     name: "Program Only",
-    blurb: "A plan built just for you, with weekly check-ins.",
-    amount: "$60",
+    blurb: "A training plan built just for you, with weekly check-ins.",
+    amount: "$35",
     period: "USD, one-time",
     items: [
       "One custom 8-week training program",
-      "Custom meal plan built around foods you enjoy",
       "Weekly check-ins with personal feedback",
       "WhatsApp access on weekends",
       "Branded PDF delivered within 48 hours",
     ],
-    note: "This is a one-time purchase, not a subscription. After 8 weeks, you can purchase another program for US$60.",
+    note: "This is a one-time purchase, not a subscription. After 8 weeks, you can purchase another program for US$35. Doesn't include a meal plan — add Meal Only if you want one.",
     cta: "Choose Program Only",
     badge: "ONE-TIME PURCHASE",
   },
@@ -52,7 +66,7 @@ export const PLANS: Plan[] = [
     period: "USD / month",
     monthlyUSD: 150,
     items: [
-      "Everything in Program Only",
+      "Custom 8-week training program and meal plan, included together",
       "3 live 1-on-1 training sessions a week on WhatsApp video",
       "Form-check video reviews",
       "WhatsApp access 3 days a week",
@@ -93,25 +107,26 @@ export const FORM_PLAN_OPTIONS = [
 
 export interface ComparisonRow {
   label: string;
-  values: [string, string, string];
+  /** One value per plan in PLANS, in the same order. */
+  values: string[];
 }
 
 export const COMPARISON_ROWS: ComparisonRow[] = [
-  { label: "Price", values: ["US$60 one-time", "US$150 / month", "US$200 / month"] },
+  { label: "Price", values: ["US$25 one-time", "US$35 one-time", "US$150 / month", "US$200 / month"] },
   {
     label: "Custom training program",
-    values: ["One 8-week program", "Yes, new phase every 8 weeks", "Yes, adjusted whenever you need"],
+    values: ["No", "One 8-week program", "Yes, new phase every 8 weeks", "Yes, adjusted whenever you need"],
   },
   {
     label: "Custom meal plan",
-    values: ["Yes", "Yes", "Yes, adjusted whenever you need"],
+    values: ["Yes", "No — add Meal Only", "Yes", "Yes, adjusted whenever you need"],
   },
-  { label: "Weekly check-ins", values: ["Yes", "Yes", "Yes"] },
-  { label: "Form-check reviews", values: ["No", "Yes", "Yes"] },
-  { label: "WhatsApp availability", values: ["Weekends only", "3 days a week", "Every day"] },
+  { label: "Weekly check-ins", values: ["No", "Yes", "Yes", "Yes"] },
+  { label: "Form-check reviews", values: ["No", "No", "Yes", "Yes"] },
+  { label: "WhatsApp availability", values: ["No ongoing access", "Weekends only", "3 days a week", "Every day"] },
   {
     label: "Live sessions",
-    values: ["No", "3 sessions a week", "4 sessions a week"],
+    values: ["No", "No", "3 sessions a week", "4 sessions a week"],
   },
-  { label: "Commitment period", values: ["None", "3 months", "3 months"] },
+  { label: "Commitment period", values: ["None", "None", "3 months", "3 months"] },
 ];

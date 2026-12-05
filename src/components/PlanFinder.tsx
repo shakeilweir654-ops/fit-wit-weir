@@ -181,8 +181,8 @@ function ResultCard({
   onBack: () => void;
   onStartOver: () => void;
 }) {
-  const plan = PLANS[recommendation.planIndex];
-  const idealPlan = PLANS[recommendation.idealPlanIndex];
+  const plan = PLANS.find((p) => p.id === recommendation.planId)!;
+  const idealPlan = PLANS.find((p) => p.id === recommendation.idealPlanId)!;
   const budgetLabel = BUDGET_DISPLAY[answers.bud!];
 
   return (
@@ -199,8 +199,8 @@ function ResultCard({
       </p>
       <p className="mt-2.5 text-mute">
         {recommendation.cappedByBudget
-          ? WHY_WHEN_CAPPED_BY_INDEX[recommendation.planIndex]
-          : WHY_BY_INDEX[recommendation.planIndex]}
+          ? WHY_WHEN_CAPPED_BY_INDEX[recommendation.ladderIndex]
+          : WHY_BY_INDEX[recommendation.ladderIndex]}
       </p>
 
       <ul className="my-4 grid gap-2.5 p-0 text-[#DCE5EC]">
@@ -244,7 +244,7 @@ function ResultCard({
 }
 
 const BUDGET_DISPLAY: Record<NonNullable<QuizAnswers["bud"]>, string> = {
-  low: "Under US$60",
+  low: "Under US$40",
   mid: "Around US$150",
   high: "US$200",
 };

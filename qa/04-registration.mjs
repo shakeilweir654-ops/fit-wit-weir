@@ -52,9 +52,10 @@ await page.waitForTimeout(150);
 msg = await page.locator("pre").textContent();
 log("Optional email, when filled, appears correctly in message", msg.includes("Email: person@example.com"));
 
-// --- All 5 package selections ---
+// --- All 6 package selections ---
 const planOptions = [
-  "Program Only (US$60 one-time)",
+  "Meal Only (US$25 one-time)",
+  "Program Only (US$35 one-time)",
   "Lock In Coaching (US$150/month)",
   "VIP Online Training (US$200/month)",
   "Lock In Challenge (US$97)",
@@ -77,7 +78,7 @@ await reset();
 await page.fill("#f-name", "Long Notes Tester");
 await page.fill("#f-wa", "+1 555 222 3333");
 await page.fill("#f-country", "Canada");
-await page.selectOption("#f-plan", { label: "Program Only (US$60 one-time)" });
+await page.selectOption("#f-plan", { label: "Program Only (US$35 one-time)" });
 const longNote = "A".repeat(1000) + " end-of-note-marker";
 await page.fill("#f-msg", longNote);
 await page.getByRole("button", { name: "Review and send on WhatsApp" }).click();
@@ -93,7 +94,7 @@ await reset();
 await page.fill("#f-name", "O'Brien & Søn <Test> \"Quoted\" 日本語 emoji 🎉");
 await page.fill("#f-wa", "+1 (555) 123-4567");
 await page.fill("#f-country", "Côte d'Ivoire");
-await page.selectOption("#f-plan", { label: "Program Only (US$60 one-time)" });
+await page.selectOption("#f-plan", { label: "Program Only (US$35 one-time)" });
 await page.fill("#f-msg", "Line one\nLine two with \"quotes\" and & ampersand and <tags> and 100% & $signs");
 await page.getByRole("button", { name: "Review and send on WhatsApp" }).click();
 await page.waitForTimeout(150);

@@ -36,7 +36,7 @@ src/
   data/              single source of truth for content — editing here
                       updates every place that content appears
     business.ts      contact info + WhatsApp link builder
-    plans.ts         the 3 paid plans, comparison table rows, form options
+    plans.ts         the 4 paid plans, comparison table rows, form options
     quiz.ts          plan-finder question copy + the recommendation logic
     faq.ts           FAQ questions and answers
   context/           PlanSelectionContext — lets a pricing-card CTA

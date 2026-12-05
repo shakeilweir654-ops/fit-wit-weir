@@ -7,11 +7,11 @@ const log = makeLogger(results);
 
 const SUP_LABEL = { self: "Just give me the plan", check: "Coach me and check my form", live: "Train me live" };
 const HIST_LABEL = { yes: "Yes, I'm self-driven", some: "Sometimes", no: "I usually fall off" };
-const BUD_LABEL = { low: "Under US$60", mid: "Around US$150", high: "US$200 is fine" };
+const BUD_LABEL = { low: "Under US$40", mid: "Around US$150", high: "US$200 is fine" };
 
 const PLAN_NAMES = ["Program Only", "Lock In Coaching", "VIP Online Training"];
 const PLAN_FORM_LABELS = [
-  "Program Only (US$60 one-time)",
+  "Program Only (US$35 one-time)",
   "Lock In Coaching (US$150/month)",
   "VIP Online Training (US$200/month)",
 ];

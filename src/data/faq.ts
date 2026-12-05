@@ -10,9 +10,14 @@ export const FAQ_ITEMS: FaqItem[] = [
       "Anywhere. Everything is online, so you can join from any country. We work together over WhatsApp.",
   },
   {
+    question: "What's the difference between Meal Only and Program Only?",
+    answer:
+      "Meal Only (US$25) is just a custom meal plan — no training program or check-ins. Program Only (US$35) is just an 8-week training program with weekly check-ins — no meal plan. Get both if you want a full custom program and meal plan together, or choose Lock In Coaching or VIP, which include both as standard.",
+  },
+  {
     question: "Is Program Only a subscription?",
     answer:
-      "No. Program Only is a one-time US$60 payment for one custom 8-week program and meal plan. When your eight weeks are done, you can sign up again for a brand-new program.",
+      "No. Program Only is a one-time US$35 payment for one custom 8-week training program. When your eight weeks are done, you can sign up again for a brand-new program.",
   },
   {
     question: "Do I need a gym?",

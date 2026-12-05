@@ -15,14 +15,15 @@ reviewable, rather than decided under time pressure.
 
 | Package | Amount | Billing type |
 |---|---|---|
-| Program Only | US$60 | One-time |
+| Meal Only | US$25 | One-time |
+| Program Only | US$35 | One-time |
 | Lock In Coaching | US$150 | Recurring, monthly |
 | VIP Online Training | US$200 | Recurring, monthly |
 | Lock In Coaching, 3 months upfront | US$405 | **See open question #1 below** |
 | VIP, 3 months upfront | US$540 | **See open question #1 below** |
 | Lock In Challenge | US$97 | One-time |
 
-These six amounts are already the single source of truth in
+These amounts are already the single source of truth in
 `src/data/plans.ts`, `src/data/challenge.ts`, and the derived
 `PREPAY_SAVINGS` in `src/data/payment.ts`. The payments scaffold imports
 from there rather than re-stating the numbers, so a price change still only
