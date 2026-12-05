@@ -1,7 +1,4 @@
-# Replace https://www.fitwitweir.example below with the real production
-# domain once the site is deployed (see .env's VITE_SITE_URL, which must
-# match this).
 User-agent: *
 Allow: /
 
-Sitemap: https://www.fitwitweir.example/sitemap.xml
+Sitemap: https://fit-wit-weir.vercel.app/sitemap.xml
