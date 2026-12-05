@@ -1,0 +1,84 @@
+/*
+ * The "stacked" responsive table pattern (row label becomes a floated
+ * pseudo-element via attr()) isn't expressible as plain Tailwind utilities,
+ * so it stays as a small scoped CSS module alongside its component.
+ */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 28px;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--color-ink);
+}
+
+.table thead th {
+  font-size: 15px;
+  color: var(--color-cyan);
+}
+
+.table td:first-child {
+  color: var(--color-mute);
+}
+
+/* Echoes the "most popular" emphasis from the pricing cards so the
+   recommended plan reads consistently across the whole pricing section. */
+.highlight {
+  background: rgba(20, 200, 232, 0.07);
+  position: relative;
+}
+
+.table thead th.highlight {
+  background: rgba(20, 200, 232, 0.12);
+  border-top: 2px solid var(--color-cyan);
+}
+
+@media (max-width: 600px) {
+  .table {
+    font-size: 14px;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: grid;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .table td {
+    display: flow-root;
+    border: 0;
+    padding: 4px 0;
+    padding-inline-start: 9em;
+    text-align: start;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    float: inline-start;
+    width: 8.5em;
+    margin-inline-start: -9em;
+    color: var(--color-cyan);
+    font-weight: 600;
+  }
+
+  .table td:first-child {
+    padding-inline-start: 0;
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  .table td:first-child::before {
+    display: none;
+  }
+}

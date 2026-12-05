@@ -1,0 +1,125 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1200px;
+  height: 630px;
+  background: #0A0F14;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+.glow-cyan {
+  position: absolute;
+  top: -180px;
+  right: -140px;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20,200,232,0.22), transparent 70%);
+  filter: blur(10px);
+}
+.glow-blue {
+  position: absolute;
+  bottom: -200px;
+  left: -160px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(21,101,192,0.28), transparent 70%);
+  filter: blur(10px);
+}
+.stage {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  display: flex;
+  align-items: center;
+  padding: 0 72px;
+}
+.logo {
+  position: absolute;
+  top: 44px;
+  left: 72px;
+  height: 52px;
+  width: auto;
+}
+.content {
+  position: relative;
+  z-index: 2;
+  width: 660px;
+}
+.pill {
+  display: inline-block;
+  border: 2px solid #14C8E8;
+  color: #14C8E8;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 26px;
+}
+h1 {
+  font-family: Anton, Impact, sans-serif;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 68px;
+  line-height: 1.04;
+  color: #F3F7FA;
+  letter-spacing: 0.01em;
+}
+h1 span { color: #14C8E8; }
+.lead {
+  margin-top: 26px;
+  font-size: 24px;
+  line-height: 1.45;
+  color: #A9B8C4;
+  max-width: 560px;
+}
+.photo-wrap {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
+}
+.ring {
+  position: absolute;
+  inset: 0;
+}
+.photo {
+  position: absolute;
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="glow-cyan"></div>
+  <div class="glow-blue"></div>
+  <img class="logo" src="../src/assets/logo.webp" alt="">
+  <div class="content">
+    <span class="pill">Kingston, Jamaica · Online Worldwide</span>
+    <h1>Train with me<br>online. <span>From anywhere.</span></h1>
+    <p class="lead">Custom programs, practical nutrition guidance and live 1-on-1 training over WhatsApp with Andre Weir of Fit Wit Weir.</p>
+  </div>
+  <div class="photo-wrap">
+    <svg class="ring" viewBox="0 0 100 100">
+      <path d="M50 3 A47 47 0 1 0 97 50" fill="none" stroke="#14C8E8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M88 22 A44 44 0 0 1 94 50" fill="none" stroke="#1565C0" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <img class="photo" src="../src/assets/coach.webp" alt="">
+  </div>
+</div>
+</body>
+</html>
